@@ -7,3 +7,11 @@
 
 ## 편집
 [집필 지침](./read.md)을 수정한 뒤 `python3 sync.py`를 실행하세요. 갱신된 index.html과 read.md를 함께 main에 커밋하면 GitHub Pages에 반영됩니다.
+
+## English
+
+[Open the English edition](https://yunhwang.github.io/orbis-quartus/en.html) · [Read the English prompt](./read.en.md)
+
+Copy the prompt into the AI you usually talk to. The site does not collect the resulting essay.
+
+After editing either Markdown prompt, run `python3 sync.py` and commit the updated HTML alongside it.

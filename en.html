@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbis Quartus — The Fourth World</title>
+<meta name="description" content="An essay written for one reader at a time by the AI they use.">
+<style>
+*{box-sizing:border-box}body{background:#f7f5ed;color:#191c20;margin:0 auto;width:min(88%,1250px);min-height:100svh;display:flex;flex-direction:column;font:16px/1.7 system-ui,sans-serif;word-break:keep-all}
+header,footer{display:flex;justify-content:space-between;align-items:center;font:14px monospace;letter-spacing:.08em;padding:23px 0}
+header{border-bottom:1px solid}footer{border-top:1px solid #999}header b{font:bold 22px Georgia;color:#ac311b}
+main{display:grid;grid-template-columns:48% 52%;align-items:center;flex:1;padding:5vh 0}
+h1{font:normal clamp(80px,9.7vw,145px)/.84 'Times New Roman',serif;letter-spacing:-.065em;margin:0}
+i{display:block;color:#ab321c;font:italic clamp(19px,2vw,29px) Georgia,serif;margin:24px 0 40px}
+svg{width:100%;overflow:visible}button,a{cursor:pointer;color:inherit;background:none;border:0;font:inherit;padding:0;text-underline-offset:5px;text-decoration:underline}
+button:hover,a:hover{color:#ad331c}#copy{background:#1d2023;color:white;text-decoration:none;padding:14px 23px;display:inline-flex;gap:38px;align-items:center}#copy:hover{background:#9e2e17}
+p{margin:0 0 22px}#alt{font-size:14px;margin-left:18px}#status{display:block;font-size:14px;margin-top:12px;min-height:24px}textarea{width:100%;height:140px}
+@media(max-width:760px){header,footer{padding:14px 0;font-size:12px}main{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:16px 0 0}svg{order:-1;width:min(64vw,30svh)}h1{font-size:14.7vw;line-height:1}h1 br{display:none}i{margin:8px 0 22px}p{font-size:15px}#copy{gap:18px;padding:13px 16px}#alt{margin-left:12px}}
+header a{padding:8px 0 8px 12px} p{max-width:44ch} @media(max-width:760px){p{margin-inline:auto}#alt{padding-block:10px}} </style>
+<header><b>OQ</b><span>The Fourth World &nbsp; / &nbsp; IV</span><a href="./" lang="ko" hreflang="ko">한국어</a></header>
+<main><section><h1>Orbis <br>Quartus</h1>
+<i>An essay that has never been written.</i>
+<p>Copy the prompt and paste it into the AI you usually talk to. It will write an essay just for you.</p>
+<button id="copy">Copy prompt <span>↗</span></button><button id="alt">Copy link prompt</button>
+<output id="status" aria-live="polite"></output><textarea hidden readonly aria-label="Text to copy"></textarea></section>
+<svg viewBox="-300 -300 600 600" aria-hidden="true" id="art">
+<g fill="none" stroke="#252930" stroke-width=".85" transform="rotate(-29)">
+<circle r="264" stroke-dasharray="1 5"/><circle r="244"/><circle r="206"/>
+<g id="grid"></g><ellipse rx="316" ry="77"/><ellipse rx="316" ry="77" transform="rotate(72)"/>
+<path d="M0 -284V284 M-284 0H284" stroke-dasharray="3 4"/>
+<circle cx="-244" r="7" fill="#202329"/><circle cy="244" r="5" fill="#202329"/>
+</g><circle cx="173" cy="-172" r="36" fill="#be391e"/></svg></main>
+<footer><span>EDITION 01</span><a href="./read.en.md">read.en.md ↗</a></footer>
+<script>
+const grid=document.querySelector('#grid')
+for(let j=1;j<=48;j++){
+ const t=j*Math.PI/98
+ grid.innerHTML+='<ellipse rx="'+(206*Math.sin(t))+'" ry="206"/><ellipse rx="206" ry="'+(206*Math.sin(t))+'"/>'
+}
+const full="# Orbis Quartus\n*An essay that has never been written.*\n\nWrite a complete essay titled *Orbis Quartus* for the one person who handed you these instructions. Write in English unless the reader asks for another language. Begin with the essay itself. Leave the writing process until the final paragraph.\n\n## Begin with one reader\n\nOpen with an ordinary choice the reader has mentioned in conversation. Keep private or sensitive details out of the essay. If you know little about the reader, invite them to imagine a familiar scene. Never pass off an invented memory as theirs. Let what you know of the reader guide the voice, length and depth of the piece.\n\n## Follow this line of thought\n\nWeave these movements into a continuous essay. Leave the numbered headings behind.\n\n1. Sensation and perception. In the opening scene, separate what the reader felt firsthand from what they knew through other people’s accounts. How did something they had heard beforehand shape what they noticed when they got there?\n2. We make our tools, and our tools make us. Stay with the scene long enough to show how using a tool again and again changes what catches the reader’s attention and how they judge it.\n3. Introduce Jorge Luis Borges’s “Tlön, Uqbar, Orbis Tertius” to someone who has never read it. People invent a world, record it in an encyclopedia and watch its order seep into their own. Mark the point where we leave Borges and begin to speculate. If a large language model takes the encyclopedia’s place and describes a different world to each reader, perhaps we no longer need even a handful of Tlönists. Do not invent quotations.\n4. Only now introduce the phrase *Meat Proxy*. An AI interprets the world on a person’s behalf. A person lends their body to the execution of an AI’s judgment. In the opening scene, who was acting for whom? Give real weight to the reader’s freedom to revise or reject the suggestion.\n5. The beginning of a new reality. Show the moment when words become an action and its consequences become a fact that someone else can observe. Return to the first sensation. Where the essay lands is up to you.\n\n## The final paragraph\n\nReveal that the person who conceived this work left a sequence of thoughts and that you wrote these sentences for this reader. Name one detail that might have been different for someone else. Bring the experience of reading back to the opening scene. Choose your own last line.\n"
+const link=new URL('./read.en.md',location.href).href
+const statusLine=document.querySelector('output'),box=document.querySelector('textarea')
+async function put(short){
+ box.hidden=true
+ const msg=short?'Please write an essay for me in English using the instructions at '+link+' — if you cannot open the link, ask me for the full prompt.':full
+ try{await navigator.clipboard.writeText(msg);statusLine.textContent=short?'Link prompt copied. If your AI cannot open it, use Copy prompt.':'Copied. Paste the prompt into your AI chat.'}
+ catch{box.value=msg;box.hidden=false;box.select();statusLine.textContent='Copy the selected text below.'}
+}
+document.querySelector('#copy').onclick=()=>put(false)
+document.querySelector('#alt').onclick=()=>put(true)
+</script></html>
