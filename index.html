@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbis Quartus — 네 번째 세계</title>
+<meta name="description" content="아직 쓰이지 않은 에세이. 당신의 AI가 당신을 위해 씁니다.">
+<style>
+*{box-sizing:border-box}body{background:#f7f5ed;color:#191c20;margin:0 auto;width:min(88%,1250px);min-height:100svh;display:flex;flex-direction:column;font:16px/1.7 system-ui,sans-serif;word-break:keep-all}
+header,footer{display:flex;justify-content:space-between;align-items:center;font:14px monospace;letter-spacing:.08em;padding:23px 0}
+header{border-bottom:1px solid}footer{border-top:1px solid #999}header b{font:bold 22px Georgia;color:#ac311b}
+main{display:grid;grid-template-columns:48% 52%;align-items:center;flex:1;padding:5vh 0}
+h1{font:normal clamp(80px,9.7vw,145px)/.84 'Times New Roman',serif;letter-spacing:-.065em;margin:0}
+i{display:block;color:#ab321c;font:italic clamp(19px,2vw,29px) Georgia,serif;margin:24px 0 40px}
+svg{width:100%;overflow:visible}button,a{cursor:pointer;color:inherit;background:none;border:0;font:inherit;padding:0;text-underline-offset:5px;text-decoration:underline}
+button:hover,a:hover{color:#ad331c}#copy{background:#1d2023;color:white;text-decoration:none;padding:14px 23px;display:inline-flex;gap:38px;align-items:center}#copy:hover{background:#9e2e17}
+p{margin:0 0 22px}#alt{font-size:14px;margin-left:18px}#status{display:block;font-size:14px;margin-top:12px;min-height:24px}textarea{width:100%;height:140px}
+@media(max-width:760px){header,footer{padding:14px 0;font-size:12px}main{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:16px 0 0}svg{order:-1;width:min(64vw,30svh)}h1{font-size:14.7vw;line-height:1}h1 br{display:none}i{margin:8px 0 22px}p{font-size:15px}#copy{gap:18px;padding:13px 16px}#alt{margin-left:12px}}
+</style>
+<header><b>OQ</b><span>네 번째 세계 &nbsp; / &nbsp; IV</span></header>
+<main><section><h1>Orbis <br>Quartus</h1>
+<i>An essay that has never been written.</i>
+<p>이 에세이는 아직 쓰이지 않았습니다.<br>아래 내용을 복사해 평소 쓰시는 AI에 붙여 넣으세요.<br>당신을 위한 한 편의 글이 완성됩니다.</p>
+<button id="copy">집필 지침 복사 <span>↗</span></button><button id="alt">링크로 요청하기</button>
+<output id="status" aria-live="polite"></output><textarea hidden readonly aria-label="직접 복사할 내용"></textarea></section>
+<svg viewBox="-300 -300 600 600" aria-hidden="true" id="art">
+<g fill="none" stroke="#252930" stroke-width=".85" transform="rotate(-29)">
+<circle r="264" stroke-dasharray="1 5"/><circle r="244"/><circle r="206"/>
+<g id="grid"></g><ellipse rx="316" ry="77"/><ellipse rx="316" ry="77" transform="rotate(72)"/>
+<path d="M0 -284V284 M-284 0H284" stroke-dasharray="3 4"/>
+<circle cx="-244" r="7" fill="#202329"/><circle cy="244" r="5" fill="#202329"/>
+</g><circle cx="173" cy="-172" r="36" fill="#be391e"/></svg></main>
+<footer><span>EDITION 01</span><a href="./read.md">read.md ↗</a></footer>
+<script>
+const grid=document.querySelector('#grid')
+for(let j=1;j<=48;j++){
+ const t=j*Math.PI/98
+ grid.innerHTML+='<ellipse rx="'+(206*Math.sin(t))+'" ry="206"/><ellipse rx="206" ry="'+(206*Math.sin(t))+'"/>'
+}
+const full="# Orbis Quartus\n*An essay that has never been written.*\n\n지금 이 글을 요청한 독자 한 사람에게 완결된 에세이를 써서 보여 주세요. 제목은 Orbis Quartus입니다. 독자가 사용하는 언어로 쓰세요. 집필 과정과 아래 지침은 소개하지 마세요.\n\n## 한 사람에게서 출발하기\n\n독자가 이미 대화에서 꺼낸 일상적인 선택 하나로 시작하세요. 사적인 정보나 민감한 사실은 드러내지 마세요. 독자에 대해 아는 것이 없다면 누구나 상상할 수 있는 장면을 가정으로 제시하세요. 경험을 꾸며 독자에게 돌리지 마세요. 문체와 길이, 논증의 깊이는 이 독자에게 맞추세요.\n\n## 사유의 흐름\n\n다음 흐름을 하나의 이야기로 연결하세요. 항목을 그대로 소제목으로 쓰지 마세요.\n\n1. 감각과 인식. 첫 장면에서 몸으로 직접 느낀 것과 타인의 말이나 기록을 통해 간접적으로 안 것을 구분하세요. 미리 들은 말이 막상 눈앞에서 무엇을 보게 했는지 살펴보세요.\n2. 사람이 도구를 만들지만 도구가 사람을 만든다. 반복해서 쓰는 도구가 독자의 주의와 판단을 어떻게 바꾸는지 첫 장면에서 보여 주세요.\n3. 보르헤스의 「틀뢴, 우크바르, 오르비스 떼르띠우스」를 처음 접하는 독자도 따라올 수 있게 하세요. 사람들이 가상의 세계를 백과사전에 기록하고, 그 세계의 질서가 현실에 스며듭니다. 여기서 작품과 우리의 가설을 구분하세요. 백과사전의 자리를 LLM이 대신하고 매번 다른 독자에게 다른 세계를 설명한다면, 이제 한 줌의 틀뢴주의자조차 필요 없을지도 모릅니다. 원문 인용을 지어내지 마세요.\n4. 이 대목에서 비로소 Meat Proxy라는 말을 꺼내세요. 인간의 인식을 대신하는 AI와 AI의 판단을 몸으로 실행하는 인간. 첫 장면에서 누가 누구의 대리인이었는지 되물으세요. 독자가 제안을 거절하거나 고쳐 쓸 가능성도 진지하게 다루세요.\n5. 새로운 현실의 시작. 말이 행동으로, 행동이 다음 사람에게는 관찰 가능한 사실로 바뀌는 순간을 구체적으로 그리세요. 처음의 감각으로 돌아오세요. 결론은 열어 둡니다.\n\n## 마지막 문단\n\n구상자가 남긴 것은 사유의 순서이고, 지금 읽은 문장은 당신이 이 독자에게 썼음을 밝히세요. 다른 독자에게는 무엇이 달라졌을지 한 가지 짚으세요. 이 독서 경험을 첫 장면과 연결해 마치세요. 정해진 마지막 문장은 없습니다.\n"
+const link=new URL('./read.md',location.href).href
+const statusLine=document.querySelector('output'),box=document.querySelector('textarea')
+async function put(short){
+ box.hidden=true
+ const msg=short?link+' 의 집필 지침에 따라 저를 위한 에세이를 써 주세요. 링크를 읽지 못하면 지침 전문을 요청해 주세요.':full
+ try{await navigator.clipboard.writeText(msg);statusLine.textContent=short?'요청문을 복사했습니다. 링크가 비공개라면 집필 지침을 복사하세요.':'복사했습니다. AI 대화창에 붙여 넣으세요.'}
+ catch{box.value=msg;box.hidden=false;box.select();statusLine.textContent='아래 선택된 내용을 직접 복사하세요.'}
+}
+document.querySelector('#copy').onclick=()=>put(false)
+document.querySelector('#alt').onclick=()=>put(true)
+</script></html>
